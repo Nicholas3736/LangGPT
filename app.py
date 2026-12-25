@@ -46,10 +46,11 @@ class App(QMainWindow):
         
         self.settingsScreen.chatName = chatName
         self.settingsScreen.languageBox.setCurrentText(languageSetting)
+
         
-        if responseLengthSetting == "short":
+        if responseLengthSetting.lower() == "short":
             self.settingsScreen.responseLengthButtonGroup.button(1).setChecked(True)
-        elif responseLengthSetting == "medium":
+        elif responseLengthSetting.lower() == "medium":
             self.settingsScreen.responseLengthButtonGroup.button(2).setChecked(True)
         else:
             self.settingsScreen.responseLengthButtonGroup.button(3).setChecked(True) 

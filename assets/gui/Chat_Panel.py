@@ -93,7 +93,7 @@ class ChatPanel(QWidget):
                         "content": msg,
                     }
                 ],
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
             )
             response = "Bot: " + chat_completion.choices[0].message.content
         except APIConnectionError:
