@@ -87,8 +87,17 @@ class SettingsScreen(QWidget):
 
     #Triggered when the user clicks the "New Prompt" button
     def showPromptCreationWindow(self):
-        self.promptCreationWindow = CreatePromptWindow()
+        self.promptCreationWindow = CreatePromptWindow(self)
         self.promptCreationWindow.show()
+
+    #Updates the prompts list when called
+    def updatePrompts(self):
+        for i in range(0, self.promptBox.count()):
+            self.promptBox.removeItem(0)
+
+        promptNames = util.executeQueries([["SELECT name FROM Prompts", ()]])[0]
+        self.promptBox.addItems(p[0] for p in promptNames)
+        self.promptBox.update()
         
     #Updates the chat's settings to those chosen on the settings screen
     def saveSettings(self):
@@ -168,8 +177,9 @@ class NewChatScreen(SettingsScreen):
 #Window that contains the GUI to create a new chat prompt. 
 #Used by SettingsScreen and CreateChatScreen
 class CreatePromptWindow(QWidget):
-    def __init__(self):
+    def __init__(self, parent):
         super().__init__()
+        self.parent = parent
         winLayout = QVBoxLayout()
         winLayout.addWidget(QLabel("Prompt name: "))
         self.nameBox = QLineEdit()
@@ -194,6 +204,7 @@ class CreatePromptWindow(QWidget):
 
         util.executeQueries([["INSERT INTO Prompts (name, prompt) VALUES (?, ?)", 
                               (self.nameBox.text(), self.promptBox.toPlainText())]])
+        self.parent.updatePrompts()
         self.close()
 
     def cancel(self):

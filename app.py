@@ -55,6 +55,8 @@ class App(QMainWindow):
         else:
             self.settingsScreen.responseLengthButtonGroup.button(3).setChecked(True) 
 
+        self.settingsScreen.updatePrompts()
+
         self.stackLayout.setCurrentIndex(1)
 
     def displayMainScreen(self):
