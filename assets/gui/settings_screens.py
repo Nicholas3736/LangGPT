@@ -102,6 +102,7 @@ class SettingsScreen(QWidget):
     #Updates the chat's settings to those chosen on the settings screen
     def saveSettings(self):
         newLanguage = self.languageBox.currentText()
+        newPrompt = self.promptBox.currentText()
         newResponseLength = "short"
 
         checkedResponseButton = self.responseLengthButtonGroup.checkedButton()
@@ -117,10 +118,11 @@ class SettingsScreen(QWidget):
         chat = app.mainScreen.chatPanel
         chat.language = newLanguage
         chat.responseLength = newResponseLength
+        chat.prompt = util.executeQueries([["SELECT prompt FROM Prompts WHERE name = ?", (newPrompt,)]])[0][0][0]
 
         #Update the chat's settings in the database    
-        util.executeQueries([["UPDATE ChatSettings SET language = ?, response_length = ? WHERE name = ?", 
-                              (newLanguage, newResponseLength, self.chatName)]])
+        util.executeQueries([["UPDATE ChatSettings SET language = ?, response_length = ?, prompt = ? WHERE name = ?", 
+                              (newLanguage, newResponseLength, newPrompt, self.chatName)]])
         app.displayMainScreen()
 
     def cancel(self):

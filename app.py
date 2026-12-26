@@ -47,7 +47,6 @@ class App(QMainWindow):
         self.settingsScreen.chatName = chatName
         self.settingsScreen.languageBox.setCurrentText(languageSetting)
 
-        
         if responseLengthSetting.lower() == "short":
             self.settingsScreen.responseLengthButtonGroup.button(1).setChecked(True)
         elif responseLengthSetting.lower() == "medium":
@@ -56,7 +55,6 @@ class App(QMainWindow):
             self.settingsScreen.responseLengthButtonGroup.button(3).setChecked(True) 
 
         self.settingsScreen.updatePrompts()
-
         self.stackLayout.setCurrentIndex(1)
 
     def displayMainScreen(self):
@@ -67,7 +65,6 @@ class App(QMainWindow):
 
 #Set up and run the app.
 os.chdir(os.path.dirname(__file__))
-
 app = QApplication([])
 program = App()
 program.show()

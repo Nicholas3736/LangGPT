@@ -24,6 +24,7 @@ class ChatPanel(QWidget):
         super().__init__()
         self.language = ""
         self.responseLength = ""
+        self.prompt = ""
         self.APIConnection = Groq(api_key = apiKey)
         print("API key: " + apiKey)
 
@@ -71,6 +72,9 @@ class ChatPanel(QWidget):
         print(settings)
         self.language = settings[1]
         self.responseLength = settings[2]
+        self.prompt = util.executeQueries([["SELECT prompt FROM Prompts WHERE name = ?", 
+                                            (settings[3],)]])[0][0][0]
+        print(self.prompt)
 
     #Receives a message from the input panel, sends it to the
     #Groq API, and displays both the user message and response.
