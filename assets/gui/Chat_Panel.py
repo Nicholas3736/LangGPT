@@ -72,6 +72,7 @@ class ChatPanel(QWidget):
         print(settings)
         self.language = settings[1]
         self.responseLength = settings[2]
+        print(settings[3])
         self.prompt = util.executeQueries([["SELECT prompt FROM Prompts WHERE name = ?", 
                                             (settings[3],)]])[0][0][0]
         print(self.prompt)
@@ -90,7 +91,8 @@ class ChatPanel(QWidget):
                     {
                         "role": "system",
                         "content": "You must give your answer in " + self.language + " and keep it at " 
-                        + self.responseLength + " length."
+                        + self.responseLength + " length.\n" +
+                        "Role/context: " + self.prompt
                     },
                     {
                         "role": "user",
